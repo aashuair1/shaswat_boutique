@@ -1,6 +1,26 @@
-# Sashwat Boutique website
+# Sashwat & Bhagwati Collection (S&B Collection) website
 
-A responsive boutique showcase website built with React and Vite. Customers browse handcrafted devotional products and contact the boutique through WhatsApp, Instagram or Facebook. There is no cart or payment flow.
+A responsive showcase website for customised goods built with React and Vite. Customers browse handcrafted devotional products and contact the boutique through WhatsApp, Instagram or Facebook. There is no cart or payment flow.
+
+## Adding or changing designs (no code needed)
+
+All cards come from three CSV files in `src/data/`. Edit them in Excel, Google Sheets or any text editor; keep the header row and column order.
+
+| File | Columns | Purpose |
+| --- | --- | --- |
+| `categories.csv` | `line,id,name,description` | The category cards. `line` is `sashwat` or `bhagwati`. |
+| `items.csv` | `category,title,description,image` | The design cards inside a category. `category` must match an `id` above. |
+| `gallery.csv` | `image,caption` | Work and workspace photos in "Our journey". |
+
+Phone photo workflow:
+
+1. Copy the photo from your phone into `public/items/` (for work photos, `public/work/`).
+2. Add one row to `items.csv` (or `gallery.csv`) with the same file name in the `image` column.
+3. Save. The card appears automatically and the grid re-flows.
+
+To remove a design, delete its row. If a photo is missing or the `image` cell is blank, the card shows without a photo and the layout adjusts. Avoid commas in text, or wrap that text in double quotes. A new category needs one new row in `categories.csv`. A new collection line also needs an entry in `lines` in `src/config.js`.
+
+Names, contacts, team size, cities and the "from $10" line are in `src/config.js`. The logo area shows "S&B" until you set `logoImage` there.
 
 ## Run in VS Code
 
@@ -27,7 +47,7 @@ The production website is generated in `dist/`.
 
 ## Before publishing
 
-Edit `src/config.js` and replace:
+Edit `src/config.js` and replace (the contacts are now a list of two people):
 
 - `whatsappNumber`: WhatsApp number with country code, digits only (for example, India numbers start with `91`).
 - `phoneOne` and `phoneTwo`: the two contact numbers.
